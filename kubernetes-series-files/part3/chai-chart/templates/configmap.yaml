@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-config
+data:
+  TOKEN_MINUTES: {{ .Values.config.tokenMinutes | quote }}
+  ADMIN_USERNAME: {{ .Values.config.adminUsername | quote }}

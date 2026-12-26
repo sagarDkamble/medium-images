@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: chai-config
+  namespace: chai
+data:
+  TOKEN_MINUTES: "30"
+  ADMIN_USERNAME: "admin"

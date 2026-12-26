@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: orders-report
+  namespace: chai
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: report
+          image: postgres:17
+          command: ["psql"]
+          args:
+            - "-h"
+            - "postgres"
+            - "-U"
+            - "chai"
+            - "-c"
+            - "SELECT COUNT(*) AS orders,
+               SUM(total) AS revenue FROM \"order\";"
+          env:
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: chai-db
+                  key: POSTGRES_PASSWORD

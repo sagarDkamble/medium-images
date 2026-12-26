@@ -1,0 +1,20 @@
+# Default settings. Change them with --set or -f.
+replicaCount: 2
+
+image:
+  repository: chai-api
+  tag: "2.0"
+
+ingress:
+  host: chai.localhost
+
+config:
+  tokenMinutes: "30"
+  adminUsername: admin
+
+# Secrets: pass real values at install time,
+# never commit them to Git.
+secrets:
+  secretKey: ""
+  adminPassword: ""
+  databaseUrl: ""

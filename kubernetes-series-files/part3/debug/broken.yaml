@@ -1,0 +1,66 @@
+# Five broken pods, one for each common problem
+apiVersion: v1
+kind: Pod
+metadata:
+  name: typo-image
+  namespace: debug
+spec:
+  containers:
+    - name: web
+      image: nginx:1.299
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: crashing
+  namespace: debug
+spec:
+  containers:
+    - name: app
+      image: busybox:1.37
+      command: ["sh", "-c"]
+      args: ["echo Connecting to database...;
+              echo ERROR: DATABASE_URL not set; exit 1"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: missing-secret
+  namespace: debug
+spec:
+  containers:
+    - name: app
+      image: busybox:1.37
+      command: ["sleep", "3600"]
+      envFrom:
+        - secretRef:
+            name: does-not-exist
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: too-big
+  namespace: debug
+spec:
+  containers:
+    - name: app
+      image: busybox:1.37
+      command: ["sleep", "3600"]
+      resources:
+        requests:
+          cpu: "16"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: memory-hog
+  namespace: debug
+spec:
+  containers:
+    - name: app
+      image: python:3.12-slim
+      command: ["python", "-c"]
+      args: ["x = bytearray(300 * 1024 * 1024)"]
+      resources:
+        limits:
+          memory: 64Mi

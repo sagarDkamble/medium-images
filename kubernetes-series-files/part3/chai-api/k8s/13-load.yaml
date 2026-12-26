@@ -1,0 +1,25 @@
+# A load generator: 4 pods that call the menu
+# endpoint again and again, as fast as they can.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: load
+  namespace: chai
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: load
+  template:
+    metadata:
+      labels:
+        app: load
+    spec:
+      containers:
+        - name: load
+          image: busybox:1.37
+          command: ["sh", "-c"]
+          args:
+            - while true; do
+              wget -q -O /dev/null http://chai-api/menu;
+              done

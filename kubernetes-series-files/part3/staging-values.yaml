@@ -1,0 +1,5 @@
+replicaCount: 1
+ingress:
+  host: staging.chai.localhost
+config:
+  tokenMinutes: "15"

@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: chai-config
+  namespace: chai
+data:
+  DATABASE_URL: "sqlite:////data/chai.db"
+  TOKEN_MINUTES: "30"
+  ADMIN_USERNAME: "admin"

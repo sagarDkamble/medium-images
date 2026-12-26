@@ -1,0 +1,30 @@
+# A read-only identity for the support team
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: support-viewer
+  namespace: chai
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: pod-viewer
+  namespace: chai
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/log"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: support-viewer-can-view
+  namespace: chai
+subjects:
+  - kind: ServiceAccount
+    name: support-viewer
+    namespace: chai
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: pod-viewer

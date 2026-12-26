@@ -1,0 +1,6 @@
+apiVersion: v2
+name: chai-chart
+description: The Chai Corner API, packaged with Helm
+type: application
+version: 0.1.0
+appVersion: "2.0"
