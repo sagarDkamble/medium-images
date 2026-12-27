@@ -1,0 +1,43 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: weekly-retrain
+  namespace: ipl
+spec:
+  schedule: "30 2 * * 1"
+  timeZone: "Asia/Kolkata"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: trainer
+              image: ipl-train:1.0
+              env:
+                - name: MODEL_VERSION
+                  value: "weekly"
+                - name: OUTPUT_DIR
+                  value: /models
+                - name: MLFLOW_TRACKING_URI
+                  value: http://mlflow:5000
+                - name: GIT_PYTHON_REFRESH
+                  value: quiet
+              resources:
+                requests:
+                  cpu: 500m
+                  memory: 512Mi
+                limits:
+                  cpu: "1"
+                  memory: 1Gi
+              volumeMounts:
+                - name: models
+                  mountPath: /models
+          volumes:
+            - name: models
+              persistentVolumeClaim:
+                claimName: model-store

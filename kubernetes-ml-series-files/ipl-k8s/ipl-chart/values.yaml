@@ -1,0 +1,20 @@
+replicaCount: 2
+
+# The model is baked into the image (see Part 1)
+image:
+  repository: ipl-api
+  tag: v1
+
+ingress:
+  host: ipl.localhost
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+# Pass the real key at install time, never in Git
+apiKey: ""

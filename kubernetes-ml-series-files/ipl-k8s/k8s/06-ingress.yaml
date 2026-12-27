@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ipl-api
+  namespace: ipl
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: ipl.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: ipl-api
+                port:
+                  number: 80

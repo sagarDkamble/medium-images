@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: match-night
+  namespace: ipl
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: match-night
+  template:
+    metadata:
+      labels:
+        app: match-night
+    spec:
+      containers:
+        - name: fan
+          image: busybox:1.37
+          envFrom:
+            - secretRef:
+                name: ipl-secrets
+          env:
+            - name: MATCH
+              value: >-
+                {"target": 180, "runs": 95,
+                "balls_bowled": 66, "wickets": 3}
+          command: ["sh", "-c"]
+          args:
+            - |
+              while true; do
+                wget -q -O /dev/null \
+                --header "X-API-Key: $API_KEY" \
+                --header "Content-Type: application/json" \
+                --post-data "$MATCH" \
+                http://ipl-api/predict
+              done

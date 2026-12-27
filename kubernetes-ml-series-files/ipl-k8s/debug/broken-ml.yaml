@@ -1,0 +1,77 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: train-typo-tag
+  namespace: ml-debug
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: trainer
+          image: ipl-train:1.1
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: train-oom
+  namespace: ml-debug
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: trainer
+          image: ipl-train:1.0
+          resources:
+            limits:
+              memory: 128Mi
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: train-gpu
+  namespace: ml-debug
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: trainer
+          image: ipl-train:1.0
+          resources:
+            limits:
+              nvidia.com/gpu: 1
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: train-bad-data
+  namespace: ml-debug
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: trainer
+          image: ipl-train:1.0
+          env:
+            - name: DATA_DIR
+              value: /data-missing
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: server-no-secret
+  namespace: ml-debug
+spec:
+  containers:
+    - name: model-server
+      image: ipl-server:1.0
+      envFrom:
+        - secretRef:
+            name: ipl-secrets

@@ -1,0 +1,6 @@
+# Staging tries the candidate model, v2
+replicaCount: 1
+image:
+  tag: v2
+ingress:
+  host: staging.ipl.localhost

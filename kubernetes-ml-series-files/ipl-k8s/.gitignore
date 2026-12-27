@@ -1,0 +1,6 @@
+models/
+serve/model/
+train/data/*.csv
+k8s/mlflow-db.env
+.venv/
+__pycache__/
